@@ -1,0 +1,18 @@
+{% extends "tracker/base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">Confirm Delete</h5>
+        <p>Are you sure you want to delete <strong>{{ expense.title }}</strong> (₹{{ expense.amount }})?</p>
+        <form method="post">
+          {% csrf_token %}
+          <a href="{% url 'table' %}" class="btn btn-light">Cancel</a>
+          <button type="submit" class="btn btn-danger">Delete</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

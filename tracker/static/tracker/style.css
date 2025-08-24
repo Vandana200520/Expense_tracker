@@ -1,0 +1,50 @@
+/* Lavender-themed small UI polish */
+:root {
+  --lavender: #e6e6fa;
+  --lavender-2: #d8cfe8;
+  --accent: #6b5b95;
+}
+
+body {
+  background: linear-gradient(0deg, #fafafa, #fbfaff 60%);
+  color: #222;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.navbar-brand {
+  color: var(--accent);
+  font-size: 1.1rem;
+}
+
+.card {
+  border-radius: 12px;
+}
+
+.btn-primary {
+  background: var(--accent);
+  border: none;
+}
+
+.btn-primary:hover {
+  background: #574575;
+}
+
+.list-group-item {
+  border: none;
+  border-bottom: 1px solid #f0eef8;
+}
+
+.table thead th {
+  border-bottom: 2px solid #f0eef8;
+}
+
+footer {
+  background: white;
+  margin-top: 2rem;
+}
+
+/* Input focus style */
+.form-control:focus {
+  box-shadow: 0 0 0 0.2rem rgba(107,91,149,0.12);
+  border-color: rgba(107,91,149,0.6);
+}

@@ -1,0 +1,79 @@
+{% extends "tracker/base.html" %}
+{% load static %}
+{% block title %}Add Expense{% endblock %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-7">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title mb-3">Add Expense</h5>
+        <form method="post" novalidate>
+          {% csrf_token %}
+          {{ form.non_field_errors }}
+          <div class="mb-3">
+            {{ form.title.label_tag }} 
+            {{ form.title }}
+            {{ form.title.errors }}
+          </div>
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              {{ form.amount.label_tag }}
+              {{ form.amount }}
+              {{ form.amount.errors }}
+            </div>
+            <div class="col-md-6 mb-3">
+              {{ form.date.label_tag }}
+              {{ form.date }}
+              {{ form.date.errors }}
+            </div>
+          </div>
+          <div class="mb-3">
+            {{ form.category.label_tag }}
+            {{ form.category }}
+            {{ form.category.errors }}
+          </div>
+          <div class="mb-3">
+            {{ form.note.label_tag }}
+            {{ form.note }}
+            {{ form.note.errors }}
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center">
+            <button class="btn btn-primary px-4" type="submit">Save Expense</button>
+            <div>
+              <small class="text-muted">Total Spent: </small>
+              <span class="fw-bold">₹{{ total }}</span>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h6 class="card-title">Recent Expenses</h6>
+        {% if recent %}
+          <ul class="list-group list-group-flush">
+            {% for e in recent %}
+              <li class="list-group-item d-flex justify-content-between align-items-start">
+                <div>
+                  <div class="fw-semibold">{{ e.title }}</div>
+                  <small class="text-muted">{{ e.category }} • {{ e.date }}</small>
+                </div>
+                <div class="text-end">
+                  <div class="fw-bold">₹{{ e.amount }}</div>
+                  <a href="{% url 'edit_expense' e.id %}" class="btn btn-sm btn-link">Edit</a>
+                </div>
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p class="text-muted">No expenses yet. Add your first expense!</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
